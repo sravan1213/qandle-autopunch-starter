@@ -1,0 +1,2 @@
+# Days the scheduled runs should not punch, on top of Qandle holidays and approved leave.
+# One YYYY-MM-DD per line. Anything after # is a comment.

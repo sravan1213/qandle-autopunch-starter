@@ -1,0 +1,56 @@
+name: Qandle punch
+
+# Your settings live in this repo: Settings -> Secrets and variables -> Actions.
+#   Secrets:   QANDLE_EMAIL, QANDLE_PASSWORD
+#   Variables: QANDLE_BASE_URL, PAUSED, AUTO_IN, AUTO_OUT, IN_WINDOW, OUT_AFTER, OUT_RANDOM_MIN
+# setup.sh sets them for you. Keep this repo PRIVATE: Actions logs show your punch times.
+on:
+  schedule:
+    # Times are IST. Off the hour on purpose: GitHub delays and drops jobs most at :00.
+    - cron: '35 8 * * 1-5'   # clock-in (window 08:50-09:00 by default)
+      timezone: Asia/Kolkata
+    - cron: '55 8 * * 1-5'   # clock-in backup; does nothing if the first one worked
+      timezone: Asia/Kolkata
+    # Clock-out checks every 20 min, 17:00-22:40. With OUT_AFTER=9:10, only the check close to
+    # 9 h 10 min after your clock-in punches; the others log "not yet". Covers clock-ins up to ~13:25.
+    - cron: '*/20 17-22 * * 1-5'
+      timezone: Asia/Kolkata
+  workflow_dispatch:
+    inputs:
+      action:
+        description: status = read-only check. auto = like the schedule. in/out = punch now.
+        type: choice
+        options: [status, auto, in, out]
+        default: status
+      dry_run:
+        description: Do everything except send the punch
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qandle-punch
+  cancel-in-progress: false
+
+jobs:
+  punch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (for skip-dates.txt)
+      # Pinned to a full commit: this step receives your password. Dependabot proposes updates as PRs.
+      - uses: sravan1213/qandle-autopunch@ed3b9cce607d863522771ef11cf46f10a94d9eef  # v1.0.0
+        with:
+          qandle_email: ${{ secrets.QANDLE_EMAIL }}
+          qandle_password: ${{ secrets.QANDLE_PASSWORD }}
+          qandle_base_url: ${{ vars.QANDLE_BASE_URL }}
+          action: ${{ inputs.action }}
+          dry_run: ${{ inputs.dry_run }}
+          paused: ${{ vars.PAUSED }}
+          auto_in: ${{ vars.AUTO_IN }}
+          auto_out: ${{ vars.AUTO_OUT }}
+          in_window: ${{ vars.IN_WINDOW }}
+          out_after: ${{ vars.OUT_AFTER || '9:10' }}
+          out_random_min: ${{ vars.OUT_RANDOM_MIN }}
