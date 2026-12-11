@@ -23,6 +23,8 @@ gh auth status >/dev/null 2>&1 || fail "Log in first: gh auth login"
 OWNER=$(gh api user -q .login)
 
 say "Qandle autopunch setup for GitHub user $OWNER"
+echo "Note: on free GitHub accounts, scheduled workflows did not run in private repos. If nothing punches,"
+echo "use the Cloudflare setup instead: https://github.com/sravan1213/qandle-autopunch#set-up-about-5-minutes"
 echo "Check first that automated attendance punching is allowed where you work."
 echo "Your Qandle login must be email + password (no OTP or single sign-on)."
 

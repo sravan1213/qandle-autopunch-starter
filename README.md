@@ -4,6 +4,11 @@ A template for your own **private** repo that clocks you in and out of Qandle us
 
 Check first that automated attendance punching is allowed where you work. Every punch is recorded under your name.
 
+> **Free GitHub account? Use the [Cloudflare setup](https://github.com/sravan1213/qandle-autopunch#set-up-about-5-minutes) instead.**
+> On a free personal account, GitHub did not run this template's scheduled workflow in a private repo
+> (manual runs worked), so nothing punched. A public repo isn't an option either: its logs would show
+> your punch times. The Cloudflare Worker runs the same code on a free schedule that works.
+
 ## Set up
 You need the [GitHub CLI](https://cli.github.com), logged in (`gh auth login`). Download the script:
 
