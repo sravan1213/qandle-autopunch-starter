@@ -6,15 +6,15 @@ name: Qandle punch
 # setup.sh sets them for you. Keep this repo PRIVATE: Actions logs show your punch times.
 on:
   schedule:
-    # Times are IST. Off the hour on purpose: GitHub delays and drops jobs most at :00.
-    - cron: '35 8 * * 1-5'   # clock-in (window 08:50-09:00 by default)
-      timezone: Asia/Kolkata
-    - cron: '55 8 * * 1-5'   # clock-in backup; does nothing if the first one worked
-      timezone: Asia/Kolkata
-    # Clock-out checks every 20 min, 17:00-22:40. With OUT_AFTER=9:10, only the check close to
+    # GitHub runs cron in UTC. IST = UTC+5:30 all year (no daylight saving), so these are fixed.
+    # Off the hour on purpose: GitHub delays and drops jobs most at :00.
+    - cron: '5 3 * * 1-5'    # 08:35 IST  clock-in (window 08:50-09:00 by default)
+    - cron: '25 3 * * 1-5'   # 08:55 IST  clock-in backup; does nothing if the first one worked
+    # Clock-out checks every 20 min, 17:00-22:40 IST. With OUT_AFTER=9:10, only the check close to
     # 9 h 10 min after your clock-in punches; the others log "not yet". Covers clock-ins up to ~13:25.
-    - cron: '*/20 17-22 * * 1-5'
-      timezone: Asia/Kolkata
+    - cron: '30,50 11 * * 1-5'       # 17:00, 17:20 IST
+    - cron: '10,30,50 12-16 * * 1-5' # 17:40 ... 22:20 IST
+    - cron: '10 17 * * 1-5'          # 22:40 IST
   workflow_dispatch:
     inputs:
       action:
