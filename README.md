@@ -1,4 +1,8 @@
-# qandle-autopunch starter
+# qandle-autopunch starter (retired)
+
+> **This template is retired and archived.** Use the one-line Cloudflare setup in
+> [qandle-autopunch](https://github.com/sravan1213/qandle-autopunch#set-up-about-5-minutes) instead:
+> GitHub didn't run this template's schedule in free private repos.
 
 A template for your own **private** repo that clocks you in and out of Qandle using the [qandle-autopunch](https://github.com/sravan1213/qandle-autopunch) action. Your password stays in your repo's encrypted secrets; nobody else can see it.
 
